@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Élan — sport & équilibre</title>
+  <meta name="description" content="Programme de musculation, natation et rééquilibrage alimentaire, à ton rythme.">
+  <meta name="theme-color" content="#f3f4f6">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Élan">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="app.css">
+  <script>
+    // Thème appliqué avant l'affichage pour éviter un flash blanc en mode sombre
+    (function () { var t = localStorage.getItem('elan:theme') || 'auto';
+      var d = t === 'dark' || (t === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.theme = d ? 'dark' : 'light'; })();
+  </script>
+</head>
+<body>
+  <main id="app"><div id="view"><div class="auth"><div class="logo">🌿</div><p class="muted">Chargement…</p></div></div></main>
+
+  <footer class="tabbar hidden" id="tabbar">
+    <nav>
+      <a href="#/home" data-tab="home"><span class="ico">🏠</span>Accueil</a>
+      <a href="#/sport" data-tab="sport"><span class="ico">🏋️</span>Sport</a>
+      <a href="#/food" data-tab="food"><span class="ico">🥗</span>Alimentation</a>
+      <a href="#/progress" data-tab="progress"><span class="ico">📊</span>Progression</a>
+      <a href="#/profile" data-tab="profile"><span class="ico">⚙️</span>Profil</a>
+    </nav>
+  </footer>
+
+  <noscript>Active JavaScript pour utiliser Élan.</noscript>
+  <script src="supabase.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
